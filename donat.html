@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixOn | Поддержать проект</title>
+    <link rel="stylesheet" href="css/global/reset.css">
+    <link rel="stylesheet" href="css/global/variables.css">
+    <link rel="stylesheet" href="css/global/typography.css">
+    <link rel="stylesheet" href="css/global/layout.css">
+    <link rel="stylesheet" href="css/global/components.css">
+    <link rel="stylesheet" href="css/pages/donat.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ── ВЫБОР МОНЕТЫ ── */
+        .coin-tabs {
+            display: flex;
+            gap: .7rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .coin-tab {
+            display: flex;
+            align-items: center;
+            gap: .55rem;
+            padding: .7rem 1.3rem;
+            background: #0d0d14;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text-secondary);
+            font-family: "Tektur", sans-serif;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: .03em;
+        }
+        .coin-tab:hover { border-color: var(--border-hover); color: #fff; }
+        .coin-tab.active {
+            border-color: var(--accent);
+            background: rgba(168,85,247,.1);
+            color: #fff;
+            box-shadow: 0 0 16px rgba(168,85,247,.25);
+        }
+        .coin-icon { font-size: 1.2rem; line-height: 1; }
+
+        /* ── БЛОК КОШЕЛЬКА ── */
+        .wallet-block {
+            background: #080810;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.8rem;
+            display: none;
+            flex-direction: column;
+            gap: 1.5rem;
+            animation: fadeIn .3s ease;
+        }
+        .wallet-block.visible { display: flex; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:none; } }
+
+        .wallet-top {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        /* QR */
+        .qr-wrap {
+            background: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            flex-shrink: 0;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qr-wrap img { width: 100px; height: 100px; }
+
+        .wallet-info { flex: 1; min-width: 0; }
+        .wallet-info h3 {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: .5rem;
+            font-weight: 500;
+        }
+        .wallet-address-row {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            background: #0d0d14;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: .7rem 1rem;
+        }
+        .wallet-addr {
+            font-size: .82rem;
+            color: #e0d4ff;
+            word-break: break-all;
+            flex: 1;
+            font-family: monospace;
+            letter-spacing: .04em;
+        }
+        .btn-copy {
+            background: rgba(168,85,247,.15);
+            border: 1px solid rgba(168,85,247,.3);
+            color: var(--accent);
+            border-radius: 6px;
+            padding: .35rem .7rem;
+            font-family: "Tektur", sans-serif;
+            font-size: .78rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+        .btn-copy:hover { background: rgba(168,85,247,.3); }
+        .btn-copy.copied { color: #4ade80; border-color: #4ade80; background: rgba(74,222,128,.1); }
+
+        .wallet-note {
+            font-size: .82rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            border-left: 2px solid rgba(168,85,247,.4);
+            padding-left: .9rem;
+        }
+        .wallet-note strong { color: #fff; }
+
+        /* ── ШАГИ КАК ЗАДОНАТИТЬ ── */
+        .how-steps {
+            display: flex;
+            flex-direction: column;
+            gap: .5rem;
+        }
+        .how-step {
+            display: flex;
+            align-items: flex-start;
+            gap: .8rem;
+            font-size: .88rem;
+            color: var(--text-secondary);
+        }
+        .step-num {
+            width: 22px; height: 22px;
+            background: rgba(168,85,247,.2);
+            border: 1px solid rgba(168,85,247,.4);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .72rem;
+            font-weight: 700;
+            color: var(--accent);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* ── УВЕДОМЛЕНИЕ ── */
+        .toast-copy {
+            position: fixed;
+            bottom: 2rem; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--surface);
+            border: 1px solid rgba(74,222,128,.4);
+            color: #4ade80;
+            padding: .7rem 1.4rem;
+            border-radius: var(--radius-sm);
+            font-size: .9rem;
+            opacity: 0;
+            transition: all .3s;
+            pointer-events: none;
+            z-index: 9999;
+            white-space: nowrap;
+        }
+        .toast-copy.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        @media (max-width: 540px) {
+            .wallet-top { flex-direction: column; }
+            .qr-wrap { margin: 0 auto; }
+            .wallet-addr { font-size: .72rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Хедер -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+                FixOn
+            </a>
+            <div class="search-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" placeholder="Поиск игр...">
+            </div>
+            <nav class="header-nav">
+                <a href="store.html">Игры</a>
+                <a href="catalog.html">Каталог</a>
+                <a href="lib.html">Библиотека</a>
+                <a href="instruction.html">Инструкции</a>
+            </nav>
+            <div class="header-actions">
+                <a href="sing_in.html" class="btn-signin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Заголовок -->
+        <div class="donate-header">
+            <h1>Поддержать авторов</h1>
+            <p>Ваша поддержка помогает нам добавлять новые игры и улучшать сервис FixOn.</p>
+        </div>
+
+        <!-- Мотивационные блоки -->
+        <div class="motivation-grid">
+            <div class="motive-card">
+                <span class="icon">🚀</span>
+                <h3>Новые игры</h3>
+                <p>С вашей помощью мы сможем добавлять больше крутых проектов.</p>
+            </div>
+            <div class="motive-card">
+                <span class="icon">⚡</span>
+                <h3>Быстрые серверы</h3>
+                <p>Улучшение инфраструктуры для стабильной работы без лагов.</p>
+            </div>
+            <div class="motive-card" style="position:relative;">
+                <span style="position:absolute; top:-10px; left:50%; transform:translateX(-50%); background:#1a0a2e; border:1px solid rgba(168,85,247,.5); color:var(--accent); font-size:.65rem; font-weight:700; padding:.2rem .6rem; border-radius:20px; white-space:nowrap; letter-spacing:.08em; text-transform:uppercase;">В разработке</span>
+                <span class="icon">🎁</span>
+                <h3>Эксклюзивные бонусы</h3>
+                <p>Донатерам доступны особые скины и ранний доступ к новинкам.</p>
+            </div>
+        </div>
+
+        <!-- Форма доната -->
+        <div class="donate-form-wrapper">
+            <h2>Выберите способ оплаты</h2>
+
+            <!-- Вкладки монет -->
+            <div class="coin-tabs">
+                <button class="coin-tab active" data-coin="gram">
+                    <span class="coin-icon">💎</span> GRAM
+                </button>
+                <button class="coin-tab" data-coin="btc">
+                    <span class="coin-icon">₿</span> Bitcoin
+                </button>
+                <button class="coin-tab" data-coin="eth">
+                    <span class="coin-icon">⟠</span> Ethereum
+                </button>
+                <button class="coin-tab" data-coin="usdt">
+                    <span class="coin-icon">💵</span> USDT
+                </button>
+            </div>
+
+            <!-- GRAM -->
+            <div class="wallet-block visible" id="wallet-gram">
+                <div class="wallet-top">
+                    <div class="qr-wrap">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=UQCSyD_vZwomnjolUcWtOmdjPKVeic0_LGNWXSKVoKFQFCGR&bgcolor=ffffff&color=000000" alt="QR GRAM">
+                    </div>
+                    <div class="wallet-info">
+                        <h3>Адрес кошелька GRAM (TON)</h3>
+                        <div class="wallet-address-row">
+                            <span class="wallet-addr">UQCSyD_vZwomnjolUcWtOmdjPKVeic0_LGNWXSKVoKFQFCGR</span>
+                            <button class="btn-copy" data-addr="UQCSyD_vZwomnjolUcWtOmdjPKVeic0_LGNWXSKVoKFQFCGR">Копировать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="how-steps">
+                    <div class="how-step"><span class="step-num">1</span>Откройте любой TON / GRAM кошелёк (Tonkeeper, MyTonWallet и др.)</div>
+                    <div class="how-step"><span class="step-num">2</span>Нажмите «Отправить» и вставьте адрес кошелька выше или отсканируйте QR</div>
+                    <div class="how-step"><span class="step-num">3</span>Укажите любую сумму в GRAM / TON и подтвердите транзакцию</div>
+                </div>
+                <div class="wallet-note">
+                    <strong>Сеть:</strong> TON (The Open Network). Убедитесь, что отправляете именно в сети TON — перевод в другой сети не поступит на кошелёк.
+                </div>
+            </div>
+
+            <!-- BTC -->
+            <div class="wallet-block" id="wallet-btc">
+                <div class="wallet-top">
+                    <div class="qr-wrap">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=bc1qss6a943u92re73vl5e2fev8krxewnp03n0305y&bgcolor=ffffff&color=000000" alt="QR BTC">
+                    </div>
+                    <div class="wallet-info">
+                        <h3>Адрес кошелька Bitcoin (BTC)</h3>
+                        <div class="wallet-address-row">
+                            <span class="wallet-addr">bc1qss6a943u92re73vl5e2fev8krxewnp03n0305y</span>
+                            <button class="btn-copy" data-addr="bc1qss6a943u92re73vl5e2fev8krxewnp03n0305y">Копировать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="how-steps">
+                    <div class="how-step"><span class="step-num">1</span>Откройте Bitcoin-кошелёк (Trust Wallet, Exodus, Electrum и др.)</div>
+                    <div class="how-step"><span class="step-num">2</span>Нажмите «Отправить» и вставьте адрес выше или отсканируйте QR</div>
+                    <div class="how-step"><span class="step-num">3</span>Укажите сумму в BTC и подтвердите транзакцию</div>
+                </div>
+                <div class="wallet-note">
+                    <strong>Сеть:</strong> Bitcoin (BTC). Адрес в формате Bech32 (bc1q...). Не отправляйте Bitcoin Cash (BCH) или другие монеты на этот адрес.
+                </div>
+            </div>
+
+            <!-- ETH -->
+            <div class="wallet-block" id="wallet-eth">
+                <div class="wallet-top">
+                    <div class="qr-wrap">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=0x172F07959eA934cCDa91F622DFAA5A77cbE1AbA8&bgcolor=ffffff&color=000000" alt="QR ETH">
+                    </div>
+                    <div class="wallet-info">
+                        <h3>Адрес кошелька Ethereum (ETH)</h3>
+                        <div class="wallet-address-row">
+                            <span class="wallet-addr">0x172F07959eA934cCDa91F622DFAA5A77cbE1AbA8</span>
+                            <button class="btn-copy" data-addr="0x172F07959eA934cCDa91F622DFAA5A77cbE1AbA8">Копировать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="how-steps">
+                    <div class="how-step"><span class="step-num">1</span>Откройте Ethereum-кошелёк (MetaMask, Trust Wallet и др.)</div>
+                    <div class="how-step"><span class="step-num">2</span>Нажмите «Отправить» и вставьте адрес выше или отсканируйте QR</div>
+                    <div class="how-step"><span class="step-num">3</span>Укажите сумму в ETH и подтвердите транзакцию</div>
+                </div>
+                <div class="wallet-note">
+                    <strong>Сеть:</strong> Ethereum (ERC-20). Убедитесь, что выбрана именно сеть Ethereum — не BNB Smart Chain, Polygon и т.д.
+                </div>
+            </div>
+
+            <!-- USDT -->
+            <div class="wallet-block" id="wallet-usdt">
+                <div class="wallet-top">
+                    <div class="qr-wrap">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=0x172F07959eA934cCDa91F622DFAA5A77cbE1AbA8&bgcolor=ffffff&color=000000" alt="QR USDT">
+                    </div>
+                    <div class="wallet-info">
+                        <h3>Адрес кошелька USDT (ERC-20)</h3>
+                        <div class="wallet-address-row">
+                            <span class="wallet-addr">0x172F07959eA934cCDa91F622DFAA5A77cbE1AbA8</span>
+                            <button class="btn-copy" data-addr="0x172F07959eA934cCDa91F622DFAA5A77cbE1AbA8">Копировать</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="how-steps">
+                    <div class="how-step"><span class="step-num">1</span>Откройте кошелёк с поддержкой USDT (MetaMask, Trust Wallet и др.)</div>
+                    <div class="how-step"><span class="step-num">2</span>Выберите токен USDT, нажмите «Отправить», вставьте адрес или отсканируйте QR</div>
+                    <div class="how-step"><span class="step-num">3</span>Укажите сумму в USDT и подтвердите транзакцию</div>
+                </div>
+                <div class="wallet-note">
+                    <strong>Сеть:</strong> Ethereum (ERC-20). Отправляйте только USDT в сети ERC-20. USDT в сети TRC-20 (Tron) на этот адрес не поступит.
+                </div>
+            </div>
+
+        </div><!-- /.donate-form-wrapper -->
+
+    </main>
+
+    <!-- Уведомление об успешном копировании -->
+    <div class="toast-copy" id="toast-copy">✅ Адрес скопирован!</div>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-divider"></div>
+            <div class="footer-content">
+                <div class="footer-col branding">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 24 24" fill="none" style="width:24px; height:24px; margin-right:8px;"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+                        FixOn
+                    </div>
+                    <p class="footer-slogan">Играй с друзьями<br>без границ</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Команда</h4>
+                    <ul>
+                        <li><a href="index.html#whoweare">О нас</a></li>
+                        <li><a href="https://t.me/FixOnGame">Telegram</a></li>
+                        <li><a href="https://discord.gg/fbpxHDyUVf">Discord</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="konfident.html">Политика<br>конфиденциальности</a></li>
+                        <li><a href="disclaimer_of_liability.html">Отказ от<br>ответственности</a></li>
+                        <li><a href="owner.html">Правообладателям</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="#">Реклама</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FixOn. Использование материалов сайта без разрешения запрещено.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // ── Переключение монет ─────────────────────────────────────
+    const tabs   = document.querySelectorAll('.coin-tab');
+    const blocks = document.querySelectorAll('.wallet-block');
+    const toast  = document.getElementById('toast-copy');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            blocks.forEach(b => b.classList.remove('visible'));
+            tab.classList.add('active');
+            document.getElementById('wallet-' + tab.dataset.coin).classList.add('visible');
+        });
+    });
+
+    // ── Копирование адреса ────────────────────────────────────
+    document.querySelectorAll('.btn-copy').forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const addr = btn.dataset.addr;
+            try {
+                await navigator.clipboard.writeText(addr);
+            } catch {
+                // Fallback для старых браузеров
+                const ta = document.createElement('textarea');
+                ta.value = addr;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+
+            // Визуальный фидбэк на кнопке
+            const prev = btn.textContent;
+            btn.textContent = '✓ Скопировано';
+            btn.classList.add('copied');
+            setTimeout(() => {
+                btn.textContent = prev;
+                btn.classList.remove('copied');
+            }, 2000);
+
+            // Тост
+            toast.classList.add('show');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toast.classList.remove('show'), 2500);
+        });
+    });
+    </script>
+
+    <script src="js/global/header.js"></script>
+    <script src="js/global/modal.js"></script>
+    <script src="js/global/footer.js"></script>
+</body>
+</html>

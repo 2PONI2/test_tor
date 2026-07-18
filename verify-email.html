@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подтверждение email | FixOn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global/reset.css">
+    <link rel="stylesheet" href="css/global/variables.css">
+    <link rel="stylesheet" href="css/global/typography.css">
+    <link rel="stylesheet" href="css/pages/sing_in.css">
+    <style>
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+        .auth-icon { font-size: 3.5rem; margin-bottom: 1.2rem; display: block; }
+        .auth-title { font-size: 2rem; font-weight: 800; color: #fff; margin-bottom: 0.75rem; }
+        .auth-text { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 2rem; }
+        .auth-text a { color: var(--accent); text-decoration: none; }
+        .auth-text a:hover { text-decoration: underline; }
+        .auth-btn {
+            display: inline-block; width: 100%; padding: 1rem;
+            background: var(--accent); color: #fff; border: none;
+            border-radius: var(--radius); font-family: "Tektur", sans-serif;
+            font-size: 1rem; font-weight: 700; cursor: pointer;
+            transition: var(--transition); text-decoration: none;
+            box-shadow: 0 4px 20px rgba(168,85,247,0.2);
+        }
+        .auth-btn:hover { opacity: 0.85; transform: translateY(-2px); }
+        .auth-btn.secondary {
+            background: transparent; border: 1px solid var(--accent);
+            color: var(--accent); box-shadow: none; margin-top: 0.75rem;
+        }
+        .auth-btn.secondary:hover { background: rgba(168,85,247,0.1); transform: none; }
+        .success-icon { color: #4ade80; }
+        .error-icon { color: #f87171; }
+        .spin { animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        #state-loading, #state-success, #state-invalid, #state-error, #state-pending { display: none; }
+    </style>
+</head>
+<body>
+    <div class="auth-card">
+
+        <!-- Загрузка -->
+        <div id="state-loading">
+            <span class="auth-icon spin">⚙️</span>
+            <h1 class="auth-title">Проверяем ссылку...</h1>
+        </div>
+
+        <!-- Успех -->
+        <div id="state-success">
+            <span class="auth-icon success-icon">✅</span>
+            <h1 class="auth-title">Email подтверждён!</h1>
+            <p class="auth-text">Твой адрес электронной почты успешно подтверждён. Теперь ты можешь пользоваться всеми возможностями FixOn.</p>
+            <a href="store.html" class="auth-btn">Перейти в каталог</a>
+        </div>
+
+        <!-- Ожидание (нет токена в URL) -->
+        <div id="state-pending">
+            <span class="auth-icon">📧</span>
+            <h1 class="auth-title">Проверь почту</h1>
+            <p class="auth-text">Мы отправили письмо с ссылкой для подтверждения на твой email. Перейди по ссылке в письме.<br><br>Не получил? Проверь папку «Спам» или запроси письмо повторно.</p>
+            <button class="auth-btn" id="resend-btn">Отправить повторно</button>
+            <div id="resend-msg" style="margin-top:1rem;font-size:0.85rem;color:var(--text-secondary);min-height:1.2rem;"></div>
+            <a href="store.html" class="auth-btn secondary">На главную</a>
+        </div>
+
+        <!-- Ссылка недействительна -->
+        <div id="state-invalid">
+            <span class="auth-icon error-icon">⏰</span>
+            <h1 class="auth-title">Ссылка устарела</h1>
+            <p class="auth-text">Ссылка для подтверждения недействительна или истекла. Ссылки действуют 24 часа.<br><br>Если ты залогинен, ты можешь запросить новое письмо.</p>
+            <button class="auth-btn" id="resend-btn-invalid">Отправить новое письмо</button>
+            <div id="resend-msg-invalid" style="margin-top:1rem;font-size:0.85rem;color:var(--text-secondary);min-height:1.2rem;"></div>
+            <a href="sing_in.html" class="auth-btn secondary">Войти</a>
+        </div>
+
+        <!-- Ошибка сервера -->
+        <div id="state-error">
+            <span class="auth-icon error-icon">❌</span>
+            <h1 class="auth-title">Что-то пошло не так</h1>
+            <p class="auth-text">Произошла ошибка при подтверждении email. Попробуй ещё раз или обратись в поддержку.</p>
+            <a href="store.html" class="auth-btn">На главную</a>
+        </div>
+
+    </div>
+
+    <script>
+        const API = 'http://localhost:3000';
+        const params = new URLSearchParams(location.search);
+        const token = params.get('token');
+        const status = params.get('status');
+
+        function show(id) {
+            ['state-loading','state-success','state-pending','state-invalid','state-error']
+                .forEach(s => document.getElementById(s).style.display = s === id ? 'block' : 'none');
+        }
+
+        async function resend(msgElId) {
+            const msgEl = document.getElementById(msgElId);
+            msgEl.textContent = 'Отправляем...';
+            try {
+                const res = await fetch(`${API}/api/resend-verification`, {
+                    method: 'POST', credentials: 'include'
+                });
+                const data = await res.json();
+                msgEl.textContent = data.success
+                    ? '✅ Письмо отправлено! Проверь почту.'
+                    : (data.error || 'Не удалось отправить. Войди в аккаунт сначала.');
+                msgEl.style.color = data.success ? '#4ade80' : '#f87171';
+            } catch {
+                msgEl.textContent = 'Ошибка сети. Попробуй позже.';
+                msgEl.style.color = '#f87171';
+            }
+        }
+
+        document.getElementById('resend-btn')?.addEventListener('click', () => resend('resend-msg'));
+        document.getElementById('resend-btn-invalid')?.addEventListener('click', () => resend('resend-msg-invalid'));
+
+        // Если сервер уже выполнил редирект с ?status= — просто показываем нужное состояние
+        if (status === 'success') { show('state-success'); }
+        else if (status === 'invalid') { show('state-invalid'); }
+        else if (status === 'error') { show('state-error'); }
+        else if (token) {
+            // Токен в URL — сервер должен был его обработать через GET /verify-email
+            // Если мы здесь — значит редирект не сработал, пробуем сами
+            show('state-loading');
+            fetch(`${API}/verify-email?token=${encodeURIComponent(token)}`)
+                .then(() => location.replace(`${API}/verify-email.html?status=success`))
+                .catch(() => show('state-error'));
+        } else {
+            show('state-pending');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixOn | Вход</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global/reset.css">
+    <link rel="stylesheet" href="css/global/variables.css">
+    <link rel="stylesheet" href="css/global/typography.css">
+    <link rel="stylesheet" href="css/global/layout.css">
+    <link rel="stylesheet" href="css/global/components.css">
+    <link rel="stylesheet" href="css/pages/sing_in.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <h1 class="login-title">Вход</h1>
+
+        <form class="login-form" action="#" method="POST" id="loginForm">
+            
+            <div class="input-wrapper error-top">
+                <input type="email" id="loginEmail" name="email" placeholder="Почта" required>
+                <div class="validation-message">
+                    ⚠️ Адрес электронной почты должен содержать символ "@".
+                </div>
+            </div>
+
+            <div class="input-wrapper error-bottom">
+                <input type="password" id="loginPassword" name="password" placeholder="Пароль" required>
+                <div class="validation-message">
+                    ⚠️ Поле пароля обязательно для заполнения.
+                </div>
+            </div>
+
+            <div class="legal-note">
+                Пользуясь сайтом вы соглашаетесь с <a href="#">политикой конфиденциальности</a>
+            </div>
+
+            <button type="submit" class="btn-login">Войти</button>
+
+            <div style="text-align:center;margin-top:-0.5rem;">
+                <a href="forgot-password.html" style="font-size:0.82rem;color:var(--text-secondary);text-decoration:none;transition:0.3s;">Забыл пароль?</a>
+            </div>
+            
+        </form>
+    </div>
+
+    <script>
+        // ============================================
+        // ПРОВЕРКА: Если уже залогинен, сразу кидаем в магазин
+        // ============================================
+        (async function checkIfLoggedIn() {
+            try {
+                const res = await fetch('/api/me', { credentials: 'include' });
+                const data = await res.json();
+                if (data.loggedIn) {
+                    window.location.href = 'store.html';
+                }
+            } catch (err) {
+                console.error('Не удалось проверить статус входа:', err);
+            }
+        })();
+
+        // ============================================
+        // ВАЛИДАЦИЯ ПОЛЕЙ
+        // ============================================
+        const inputs = document.querySelectorAll('.input-wrapper input');
+
+        inputs.forEach(input => {
+            input.addEventListener('invalid', function(event) {
+                event.preventDefault();
+                this.parentElement.classList.add('error');
+            });
+
+            input.addEventListener('input', function() {
+                this.parentElement.classList.remove('error');
+            });
+        });
+
+        // ============================================
+        // ЛОГИКА ВХОДА
+        // ============================================
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+            const email = form.querySelector('[name="email"]').value;
+            const password = form.querySelector('[name="password"]').value;
+
+            console.log('📤 Отправка данных:', { email, password });
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password }),
+                    credentials: 'include'
+                });
+
+                console.log('📡 Статус ответа:', response.status);
+                
+                const data = await response.json();
+                console.log('📦 Данные ответа:', data);
+
+                if (response.ok) {
+                    alert('✅ Вход выполнен! Добро пожаловать, ' + data.user.username);
+                    window.location.href = 'store.html';
+                } else {
+                    alert('❌ Ошибка: ' + data.error);
+                }
+
+            } catch (error) {
+                console.error('❌ Ошибка сети:', error);
+                alert('Не удалось связаться с сервером. Проверьте, запущен ли Node.js (node js/global/server.js) и что страница открыта через http://localhost:3000.');
+            }
+        });
+    </script>
+</body>
+</html>

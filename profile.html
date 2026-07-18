@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль | FixOn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global/reset.css">
+    <link rel="stylesheet" href="css/global/variables.css">
+    <link rel="stylesheet" href="css/global/typography.css">
+    <link rel="stylesheet" href="css/global/layout.css">
+    <link rel="stylesheet" href="css/global/components.css">
+    <link rel="stylesheet" href="css/pages/profile.css">
+</head>
+<body>
+
+    <!-- Хедер (такой же как в store.html) -->
+    <header id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+                FixOn
+            </a>
+            <nav class="header-nav">
+                <a href="store.html">Игры</a>
+                <a href="lib.html">Библиотека</a>
+            </nav>
+            <div class="header-actions">
+                <a href="sing_in.html" class="btn-signin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Шапка профиля -->
+    <section class="profile-hero">
+        <div class="profile-hero-inner">
+
+            <div class="profile-avatar-wrap">
+                <div id="avatar-placeholder" class="profile-avatar-placeholder">?</div>
+                <img id="avatar-img" class="profile-avatar" src="" alt="Аватар" style="display:none;">
+                <button class="profile-avatar-edit-btn" id="avatar-edit-btn" title="Сменить аватар">✏</button>
+                <input type="file" id="avatar-file-input" accept="image/*" style="display:none;">
+            </div>
+
+            <div class="profile-info">
+                <h1 class="profile-username">
+                    <span id="profile-username-text">...</span>
+                    <span id="profile-role-badge" class="profile-role-badge" style="display:none;"></span>
+                </h1>
+                <div id="profile-email-verified" class="profile-email-verified" style="display:none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+                    Email подтверждён
+                </div>
+                <div class="profile-joined" id="profile-joined"></div>
+                <div class="profile-socials" id="profile-socials"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Основное содержимое -->
+    <div class="profile-body">
+
+        <!-- Левая колонка -->
+        <aside>
+            <button class="btn-edit-profile" id="btn-edit-profile">✏ Редактировать профиль</button>
+
+            <div class="profile-sidebar-card">
+                <h3>О себе</h3>
+                <div id="profile-bio" class="profile-bio-empty">Пока ничего нет.</div>
+            </div>
+        </aside>
+
+        <!-- Правая колонка -->
+        <main>
+            <!-- Отзывы пользователя -->
+            <section style="margin-bottom: 2.5rem;">
+                <h2 style="font-size:1.1rem; margin-bottom:1.2rem;">Отзывы</h2>
+                <div id="profile-reviews" class="profile-reviews-list">
+                    <div class="comments-loading">Загрузка...</div>
+                </div>
+            </section>
+
+            <!-- Комментарии в профиле -->
+            <section class="profile-comments-section">
+                <h2>Комментарии <span id="comments-count" style="font-size:0.85rem; color:var(--text-secondary); font-weight:400;"></span></h2>
+
+                <!-- Форма (только для авторизованных) -->
+                <div id="comment-form-wrap">
+                    <div class="comments-loading">Загрузка...</div>
+                </div>
+
+                <!-- Список комментариев -->
+                <div id="comments-list">
+                    <div class="comments-loading">Загрузка комментариев...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модалка редактирования профиля -->
+    <div class="edit-modal-overlay" id="edit-modal-overlay">
+        <div class="edit-modal">
+            <button class="edit-modal-close" id="edit-modal-close">&times;</button>
+            <h3>Редактировать профиль</h3>
+            <form id="edit-profile-form">
+                <div class="edit-field">
+                    <label for="edit-username">Ник</label>
+                    <input type="text" id="edit-username" placeholder="Ваш ник" maxlength="50">
+                </div>
+                <div class="edit-field">
+                    <label for="edit-bio">О себе</label>
+                    <textarea id="edit-bio" placeholder="Расскажите о себе..." maxlength="500" rows="4"></textarea>
+                </div>
+                <div class="edit-field">
+                    <label for="edit-discord">Discord</label>
+                    <input type="text" id="edit-discord" placeholder="username#0000 или username" maxlength="100">
+                </div>
+                <div class="edit-field">
+                    <label for="edit-steam">Steam</label>
+                    <input type="text" id="edit-steam" placeholder="Ник в Steam или ссылка на профиль" maxlength="100">
+                </div>
+                <div class="edit-error" id="edit-error"></div>
+                <button type="submit" class="btn-save-profile" id="btn-save-profile">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/global/header.js"></script>
+    <script src="js/pages/profile.js"></script>
+</body>
+</html>

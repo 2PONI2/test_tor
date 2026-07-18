@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixOn | Каталог игр</title>
+    <link rel="stylesheet" href="css/global/reset.css">
+    <link rel="stylesheet" href="css/global/variables.css">
+    <link rel="stylesheet" href="css/global/typography.css">
+    <link rel="stylesheet" href="css/global/layout.css">
+    <link rel="stylesheet" href="css/global/components.css">
+    <link rel="stylesheet" href="css/pages/catalog.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===== ПОИСК В ШАПКЕ КАТАЛОГА ===== */
+        .catalog-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .catalog-search-box {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: .6rem 1rem;
+            flex: 1;
+            min-width: 200px;
+            transition: var(--transition);
+        }
+        .catalog-search-box:focus-within {
+            border-color: var(--accent);
+        }
+        .catalog-search-box svg {
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            width: 16px; height: 16px;
+        }
+        .catalog-search-box input {
+            background: none;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-family: inherit;
+            font-size: .95rem;
+            width: 100%;
+        }
+        .catalog-search-box input::placeholder { color: var(--text-secondary); }
+
+        .catalog-count {
+            font-size: .85rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+        .catalog-count span { color: var(--accent); font-weight: 700; }
+
+        /* ===== СОРТИРОВКА ===== */
+        .sort-select {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: inherit;
+            font-size: .9rem;
+            padding: .55rem .9rem;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+        }
+        .sort-select:focus, .sort-select:hover { border-color: var(--accent); }
+
+        /* ===== ФИЛЬТРЫ ===== */
+        .filters-sidebar {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.4rem 1.6rem;
+            position: sticky;
+            top: 100px;
+        }
+        .filters-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.4rem;
+            color: #fff;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: .8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .filters-reset {
+            font-size: .75rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-weight: 400;
+            transition: var(--transition);
+        }
+        .filters-reset:hover { color: var(--accent); }
+
+        .filter-group { margin-bottom: 1.4rem; }
+        .filter-group:last-child { margin-bottom: 0; }
+        .filter-group-label {
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--text-secondary);
+            margin-bottom: .65rem;
+            display: block;
+        }
+
+        /* Кастомные чекбоксы */
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: .45rem;
+            cursor: pointer;
+            font-size: .88rem;
+            color: var(--text-secondary);
+            transition: .2s;
+            user-select: none;
+        }
+        .filter-option:hover { color: #fff; }
+        .filter-option input[type="checkbox"] { display: none; }
+        .custom-check {
+            width: 15px; height: 15px;
+            background: #0d0d14;
+            border: 1px solid var(--border);
+            border-radius: 3px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .custom-check::after {
+            content: "✔";
+            color: #fff;
+            font-size: 9px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .filter-option input:checked + .custom-check {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+        .filter-option input:checked + .custom-check::after { opacity: 1; }
+        .filter-option input:checked ~ span:last-child { color: #fff; }
+
+        /* Фильтр по рейтингу — диапазон */
+        .rating-slider-row {
+            display: flex;
+            align-items: center;
+            gap: .7rem;
+            font-size: .85rem;
+        }
+        .rating-slider {
+            flex: 1;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .rating-value { color: var(--accent); font-weight: 700; min-width: 22px; }
+
+        /* ===== СПИСОК ИГР ===== */
+        .games-list {
+            display: flex;
+            flex-direction: column;
+            gap: .65rem;
+        }
+        .game-list-item {
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: .75rem 1rem;
+            transition: var(--transition);
+            text-decoration: none;
+            cursor: pointer;
+            gap: 1.1rem;
+        }
+        .game-list-item:hover {
+            background: var(--surface-hover);
+            border-color: rgba(168, 85, 247, .3);
+            transform: translateX(4px);
+        }
+        .game-list-item img {
+            width: 90px; height: 56px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .game-list-meta { flex: 1; min-width: 0; }
+        .game-list-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: .2rem;
+        }
+        .game-list-sub {
+            font-size: .78rem;
+            color: var(--text-secondary);
+            display: flex;
+            gap: .8rem;
+            flex-wrap: wrap;
+        }
+        .game-list-badge {
+            display: inline-block;
+            background: rgba(168, 85, 247, .12);
+            color: var(--accent);
+            border: 1px solid rgba(168, 85, 247, .2);
+            border-radius: 4px;
+            padding: .1rem .45rem;
+            font-size: .72rem;
+            font-weight: 600;
+        }
+        .game-list-rating {
+            display: flex;
+            align-items: center;
+            gap: .3rem;
+            font-size: .85rem;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+        }
+        .rating-star { color: #f59e0b; font-size: .95rem; }
+        .rating-num { font-weight: 700; color: #fff; }
+        .rating-empty { color: var(--text-secondary); font-size: .75rem; }
+
+        /* Пустое состояние */
+        .games-empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
+        }
+        .games-empty-state svg {
+            width: 48px; height: 48px;
+            opacity: .3;
+            margin: 0 auto 1rem;
+            display: block;
+        }
+        .games-empty-state p { font-size: 1.05rem; }
+
+        /* Скелетон загрузки */
+        @keyframes shimmer {
+            0%   { background-position: -600px 0; }
+            100% { background-position: 600px 0; }
+        }
+        .skeleton {
+            background: linear-gradient(90deg, var(--surface) 25%, var(--surface-hover) 50%, var(--surface) 75%);
+            background-size: 600px 100%;
+            animation: shimmer 1.4s infinite;
+            border-radius: 6px;
+        }
+        .skeleton-item {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: .75rem 1rem;
+        }
+        .skeleton-img { width: 90px; height: 56px; flex-shrink: 0; }
+        .skeleton-lines { flex: 1; display: flex; flex-direction: column; gap: .5rem; }
+        .skeleton-line { height: 12px; }
+        .skeleton-line.short { width: 40%; }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 1024px) {
+            .catalog-grid { grid-template-columns: 1fr; }
+            .filters-sidebar { position: static; }
+        }
+        @media (max-width: 600px) {
+            .catalog-topbar { flex-direction: column; align-items: stretch; }
+            .sort-select { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+                FixOn
+            </a>
+            <div class="search-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" placeholder="Поиск игр...">
+            </div>
+            <nav class="header-nav">
+                <a href="store.html">Игры</a>
+                <a href="catalog.html" style="color: var(--accent);">Каталог</a>
+                <a href="lib.html">Библиотека</a>
+                <a href="instruction.html">Инструкции</a>
+            </nav>
+            <div class="header-actions">
+                <a href="sing_in.html" class="btn-signin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container" style="padding-top: 2.5rem; padding-bottom: 4rem;">
+
+            <div class="page-header">
+                <h1 class="page-title">Каталог игр</h1>
+                <div class="page-header-divider"></div>
+            </div>
+
+            <!-- Поиск + сортировка -->
+            <div class="catalog-topbar">
+                <div class="catalog-search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="search-input" placeholder="Название игры...">
+                </div>
+                <div class="catalog-count" id="games-count">Загрузка...</div>
+                <select class="sort-select" id="sort-select">
+                    <option value="newest">Сначала новые</option>
+                    <option value="oldest">Сначала старые</option>
+                    <option value="rating_desc">По рейтингу ↓</option>
+                    <option value="rating_asc">По рейтингу ↑</option>
+                    <option value="az">А → Я</option>
+                    <option value="za">Я → А</option>
+                </select>
+            </div>
+
+            <div class="catalog-grid">
+
+                <!-- ЛЕВАЯ КОЛОНКА: Список игр -->
+                <div class="games-list" id="games-list">
+                    <!-- скелетоны -->
+                    <div class="skeleton-item"><div class="skeleton skeleton-img"></div><div class="skeleton-lines"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div></div>
+                    <div class="skeleton-item"><div class="skeleton skeleton-img"></div><div class="skeleton-lines"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div></div>
+                    <div class="skeleton-item"><div class="skeleton skeleton-img"></div><div class="skeleton-lines"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div></div>
+                    <div class="skeleton-item"><div class="skeleton skeleton-img"></div><div class="skeleton-lines"><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line short"></div></div></div>
+                </div>
+
+                <!-- ПРАВАЯ КОЛОНКА: Фильтры -->
+                <div class="filters-sidebar">
+                    <div class="filters-title">
+                        Фильтры
+                        <span class="filters-reset" id="filters-reset">Сбросить</span>
+                    </div>
+
+                    <!-- Жанр (заполняется динамически) -->
+                    <div class="filter-group" id="genre-filter-group">
+                        <span class="filter-group-label">Жанр</span>
+                        <div id="genre-checkboxes">
+                            <!-- заполнится JS -->
+                        </div>
+                    </div>
+
+                    <!-- Год выпуска (заполняется динамически) -->
+                    <div class="filter-group" id="year-filter-group">
+                        <span class="filter-group-label">Год выпуска</span>
+                        <div id="year-checkboxes">
+                            <!-- заполнится JS -->
+                        </div>
+                    </div>
+
+                    <!-- Минимальный рейтинг -->
+                    <div class="filter-group">
+                        <span class="filter-group-label">Минимальный рейтинг</span>
+                        <div class="rating-slider-row">
+                            <span style="font-size:.8rem;color:var(--text-secondary);">0</span>
+                            <input class="rating-slider" id="rating-slider" type="range" min="0" max="5" step="0.1" value="0">
+                            <span style="font-size:.8rem;color:var(--text-secondary);">5</span>
+                            <span class="rating-value" id="rating-value">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Мультиплеер -->
+                    <div class="filter-group">
+                        <span class="filter-group-label">Ещё</span>
+                        <label class="filter-option">
+                            <input type="checkbox" id="filter-multiplayer">
+                            <span class="custom-check"></span>
+                            Мультиплеер
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-container">
+            <div class="footer-divider"></div>
+            <div class="footer-content">
+                <div class="footer-col branding">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 24 24" fill="none" style="width:24px;height:24px;margin-right:8px;"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+                        FixOn
+                    </div>
+                    <p class="footer-slogan">Играй с друзьями<br>без границ</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Команда</h4>
+                    <ul>
+                        <li><a href="index.html#whoweare">О нас</a></li>
+                        <li><a href="https://t.me/FixOnGame">Telegram</a></li>
+                        <li><a href="https://discord.gg/fbpxHDyUVf">Discord</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="konfident.html">Политика<br>конфиденциальности</a></li>
+                        <li><a href="disclaimer_of_liability.html">Отказ от<br>ответственности</a></li>
+                        <li><a href="owner.html">Правообладателям</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="#">Реклама</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FixOn. Использование материалов сайта без разрешения запрещено.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/global/header.js"></script>
+    <script src="js/global/modal.js"></script>
+    <script src="js/global/footer.js"></script>
+
+    <script>
+    // =====================================================================
+    // КАТАЛОГ ИГР — фильтрация и сортировка на клиенте
+    // Все игры загружаются один раз через /api/games, далее фильтруется JS.
+    // =====================================================================
+
+    let allGames = [];
+    let activeGenres = new Set();
+    let activeYears  = new Set();
+
+    const listEl        = document.getElementById('games-list');
+    const countEl       = document.getElementById('games-count');
+    const searchInput   = document.getElementById('search-input');
+    const sortSelect    = document.getElementById('sort-select');
+    const ratingSlider  = document.getElementById('rating-slider');
+    const ratingValue   = document.getElementById('rating-value');
+    const filterMp      = document.getElementById('filter-multiplayer');
+    const resetBtn      = document.getElementById('filters-reset');
+
+    function esc(str) {
+        const d = document.createElement('div');
+        d.textContent = str || '';
+        return d.innerHTML;
+    }
+
+    function formatDate(str) {
+        if (!str) return '';
+        const d = new Date(str);
+        return isNaN(d) ? str : d.getFullYear();
+    }
+
+    function renderRating(avg, count) {
+        const v = parseFloat(avg) || 0;
+        if (!count || count === 0) {
+            return `<span class="rating-empty">Нет оценок</span>`;
+        }
+        return `<span class="rating-star">★</span><span class="rating-num">${v.toFixed(1)}</span><span class="rating-empty">(${count})</span>`;
+    }
+
+    function renderGames(games) {
+        if (games.length === 0) {
+            listEl.innerHTML = `
+                <div class="games-empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <p>Ничего не найдено — попробуйте другие фильтры</p>
+                </div>`;
+            countEl.innerHTML = 'Найдено: <span>0</span> игр';
+            return;
+        }
+
+        countEl.innerHTML = `Найдено: <span>${games.length}</span> ${pluralGames(games.length)}`;
+        listEl.innerHTML = games.map(g => {
+            const cover = g.cover_path || '';
+            const year  = formatDate(g.date);
+            return `
+            <a href="${esc(g.slug)}.html" class="game-list-item">
+                ${cover
+                    ? `<img src="${esc(cover)}" alt="${esc(g.title)}" loading="lazy">`
+                    : `<div style="width:90px;height:56px;flex-shrink:0;background:var(--surface-hover);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">🎮</div>`
+                }
+                <div class="game-list-meta">
+                    <div class="game-list-title">${esc(g.title)}</div>
+                    <div class="game-list-sub">
+                        ${g.genre ? `<span class="game-list-badge">${esc(g.genre)}</span>` : ''}
+                        ${year ? `<span>${year}</span>` : ''}
+                        ${g.developer ? `<span>${esc(g.developer)}</span>` : ''}
+                    </div>
+                </div>
+                <div class="game-list-rating">
+                    ${renderRating(g.rating_avg, g.rating_count)}
+                </div>
+            </a>`;
+        }).join('');
+    }
+
+    function pluralGames(n) {
+        if (n % 10 === 1 && n % 100 !== 11) return 'игра';
+        if ([2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100)) return 'игры';
+        return 'игр';
+    }
+
+    function applyFilters() {
+        const query     = searchInput.value.trim().toLowerCase();
+        const minRating = parseFloat(ratingSlider.value);
+        const wantMp    = filterMp.checked;
+
+        let result = allGames.filter(g => {
+            if (query && !g.title.toLowerCase().includes(query)) return false;
+            if (activeGenres.size > 0 && !activeGenres.has(g.genre)) return false;
+            if (activeYears.size  > 0 && !activeYears.has(String(formatDate(g.date)))) return false;
+            if (minRating > 0 && (parseFloat(g.rating_avg) || 0) < minRating) return false;
+            if (wantMp && !g.multiplayer) return false;
+            return true;
+        });
+
+        // сортировка
+        const sort = sortSelect.value;
+        result.sort((a, b) => {
+            if (sort === 'newest')      return new Date(b.date) - new Date(a.date);
+            if (sort === 'oldest')      return new Date(a.date) - new Date(b.date);
+            if (sort === 'rating_desc') return (parseFloat(b.rating_avg) || 0) - (parseFloat(a.rating_avg) || 0);
+            if (sort === 'rating_asc')  return (parseFloat(a.rating_avg) || 0) - (parseFloat(b.rating_avg) || 0);
+            if (sort === 'az')          return a.title.localeCompare(b.title, 'ru');
+            if (sort === 'za')          return b.title.localeCompare(a.title, 'ru');
+            return 0;
+        });
+
+        renderGames(result);
+    }
+
+    // Жанр из URL — catalog.html?genre=Хоррор
+    const URL_GENRE = new URLSearchParams(window.location.search).get('genre') || '';
+
+    function buildFilters(games) {
+        // ---- Жанры ----
+        const genres = [...new Set(games.map(g => g.genre).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'ru'));
+        const genreBox = document.getElementById('genre-checkboxes');
+        if (genres.length === 0) {
+            document.getElementById('genre-filter-group').style.display = 'none';
+        } else {
+            genreBox.innerHTML = genres.map(genre => {
+                // Если жанр совпадает с URL-параметром — ставим галку сразу
+                const preChecked = URL_GENRE && genre.toLowerCase() === URL_GENRE.toLowerCase();
+                if (preChecked) activeGenres.add(genre);
+                return `
+                <label class="filter-option" data-genre="${esc(genre)}">
+                    <input type="checkbox" value="${esc(genre)}"${preChecked ? ' checked' : ''}>
+                    <span class="custom-check"></span>
+                    ${esc(genre)}
+                </label>`;
+            }).join('');
+            genreBox.querySelectorAll('input').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    cb.checked ? activeGenres.add(cb.value) : activeGenres.delete(cb.value);
+                    applyFilters();
+                });
+            });
+        }
+
+        // ---- Годы ----
+        const years = [...new Set(games.map(g => String(formatDate(g.date))).filter(Boolean))].sort((a, b) => b - a);
+        const yearBox = document.getElementById('year-checkboxes');
+        if (years.length === 0) {
+            document.getElementById('year-filter-group').style.display = 'none';
+        } else {
+            yearBox.innerHTML = years.map(y => `
+                <label class="filter-option">
+                    <input type="checkbox" value="${y}">
+                    <span class="custom-check"></span>
+                    ${y}
+                </label>`).join('');
+            yearBox.querySelectorAll('input').forEach(cb => {
+                cb.addEventListener('change', () => {
+                    cb.checked ? activeYears.add(cb.value) : activeYears.delete(cb.value);
+                    applyFilters();
+                });
+            });
+        }
+    }
+
+    function resetFilters() {
+        activeGenres.clear();
+        activeYears.clear();
+        document.querySelectorAll('.filter-option input').forEach(cb => cb.checked = false);
+        ratingSlider.value = 0;
+        ratingValue.textContent = '0';
+        filterMp.checked = false;
+        searchInput.value = '';
+        sortSelect.value = 'newest';
+        // Убираем жанр из URL без перезагрузки страницы
+        history.replaceState(null, '', 'catalog.html');
+        applyFilters();
+    }
+
+    // Слушатели
+    let searchDebounce;
+    searchInput.addEventListener('input', () => {
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(applyFilters, 220);
+    });
+    sortSelect.addEventListener('change', applyFilters);
+    ratingSlider.addEventListener('input', () => {
+        ratingValue.textContent = parseFloat(ratingSlider.value).toFixed(1);
+        applyFilters();
+    });
+    filterMp.addEventListener('change', applyFilters);
+    resetBtn.addEventListener('click', resetFilters);
+
+    // Загрузка данных
+    async function loadGames() {
+        try {
+            const res = await fetch('/api/games', { credentials: 'include' });
+            if (!res.ok) throw new Error('Ошибка сервера');
+            allGames = await res.json();
+
+            // Если пришли с определённым жанром — показываем это в заголовке
+            const pageTitle = document.querySelector('.page-title');
+            if (URL_GENRE && pageTitle) {
+                pageTitle.textContent = URL_GENRE;
+                document.title = `FixOn | ${URL_GENRE}`;
+            }
+
+            buildFilters(allGames);
+            applyFilters();
+        } catch (err) {
+            console.error('Ошибка загрузки игр:', err);
+            listEl.innerHTML = `
+                <div class="games-empty-state">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    <p>Не удалось загрузить игры. Проверьте, запущен ли сервер.</p>
+                </div>`;
+            countEl.textContent = '';
+        }
+    }
+
+    loadGames();
+    </script>
+</body>
+</html>

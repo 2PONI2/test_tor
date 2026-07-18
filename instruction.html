@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инструкции | FixOn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global/reset.css">
+    <link rel="stylesheet" href="css/global/variables.css">
+    <link rel="stylesheet" href="css/global/typography.css">
+    <link rel="stylesheet" href="css/global/layout.css">
+    <link rel="stylesheet" href="css/global/components.css">
+    <link rel="stylesheet" href="css/pages/instruction.css">
+</head>
+<body>
+    <header id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+                FixOn
+            </a>
+            <nav class="header-nav">
+                <a href="store.html">Игры</a>
+                <a href="lib.html">Библиотека</a>
+                <a href="instruction.html" class="active">Инструкции</a>
+            </nav>
+            <div class="header-actions">
+                <a href="sing_in.html" class="btn-signin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="instr-hero">
+        <div class="container">
+            <h1>Инструкции</h1>
+            <p>Как скачать, установить и запустить игры с FixOn — пошаговые руководства</p>
+        </div>
+    </section>
+
+    <div class="container instr-body">
+
+        <!-- Навигация по инструкциям -->
+        <aside class="instr-sidebar">
+            <nav class="instr-nav">
+                <a href="#download" class="instr-nav-link active">📥 Скачивание</a>
+                <a href="#install"  class="instr-nav-link">🔧 Установка</a>
+                <a href="#onlinefix" class="instr-nav-link">🌐 Online Fix</a>
+                <a href="#antivirus" class="instr-nav-link">🛡️ Антивирус</a>
+                <a href="#errors"   class="instr-nav-link">⚠️ Типичные ошибки</a>
+                <a href="#account"  class="instr-nav-link">👤 Аккаунт</a>
+                <a href="https://t.me/FixOnSupport_bot?start=support" target="_blank" rel="noopener" class="instr-nav-link" style="color:var(--accent);">💬 Тех.поддержка в Telegram</a>
+            </nav>
+        </aside>
+
+        <!-- Контент -->
+        <main class="instr-content">
+
+            <!-- СКАЧИВАНИЕ -->
+            <section class="instr-section" id="download">
+                <div class="instr-section-header">
+                    <span class="instr-section-icon">📥</span>
+                    <h2>Как скачать игру</h2>
+                </div>
+                <div class="instr-steps">
+                    <div class="instr-step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h3>Найдите игру</h3>
+                            <p>Перейдите в <a href="store.html">каталог игр</a> или воспользуйтесь поиском в шапке сайта. Нажмите на карточку игры чтобы открыть её страницу.</p>
+                        </div>
+                    </div>
+                    <div class="instr-step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h3>Нажмите «Скачать»</h3>
+                            <p>На странице игры нажмите кнопку <strong>«Скачать»</strong>. Загрузится архив с установщиком. Размер может быть от нескольких сотен МБ до десятков ГБ — зависит от игры.</p>
+                        </div>
+                    </div>
+                    <div class="instr-step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h3>Дождитесь окончания</h3>
+                            <p>Не закрывайте вкладку браузера во время загрузки. Если соединение прервётся — большинство браузеров позволяют возобновить загрузку через меню загрузок.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="instr-tip">
+                    <span class="tip-icon">💡</span>
+                    <span>Совет: добавьте игру <strong>«В библиотеку»</strong> перед скачиванием, чтобы не потерять её в истории.</span>
+                </div>
+            </section>
+
+            <!-- УСТАНОВКА -->
+            <section class="instr-section" id="install">
+                <div class="instr-section-header">
+                    <span class="instr-section-icon">🔧</span>
+                    <h2>Установка игры</h2>
+                </div>
+                <div class="instr-steps">
+                    <div class="instr-step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h3>Распакуйте архив</h3>
+                            <p>Для распаковки используйте <strong>WinRAR</strong> или <strong>7-Zip</strong>. Распаковывайте в папку без кириллицы в пути — некоторые игры не запускаются из таких путей.</p>
+                            <div class="instr-code">Пример: C:\Games\GameName\</div>
+                        </div>
+                    </div>
+                    <div class="instr-step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h3>Запустите установщик</h3>
+                            <p>Найдите в распакованной папке файл <code>setup.exe</code> или <code>install.exe</code> и запустите его. Следуйте инструкциям установщика.</p>
+                            <p style="margin-top:.5rem;">Если установщика нет — запустите сразу <code>.exe</code> файл игры из папки.</p>
+                        </div>
+                    </div>
+                    <div class="instr-step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h3>Установите Visual C++ и DirectX</h3>
+                            <p>Большинство игр требуют <strong>Visual C++ Redistributable</strong> и <strong>DirectX</strong>. Если их нет, игра не запустится. Скачайте последние версии с официального сайта Microsoft.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="instr-warning">
+                    <span class="tip-icon">⚠️</span>
+                    <span>Не устанавливайте игры на системный диск C:\ в папку Program Files — это может вызвать проблемы с правами доступа.</span>
+                </div>
+            </section>
+
+            <!-- ONLINE FIX -->
+            <section class="instr-section" id="onlinefix">
+                <div class="instr-section-header">
+                    <span class="instr-section-icon">🌐</span>
+                    <h2>Что такое Online Fix и как его установить</h2>
+                </div>
+                <p class="instr-lead">Online Fix позволяет играть в мультиплеер без Steam или Epic Games. Он эмулирует сетевые сервисы прямо на вашем ПК.</p>
+                <div class="instr-steps">
+                    <div class="instr-step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h3>Скачайте Online Fix</h3>
+                            <p>На странице игры нажмите кнопку <strong>«Online Fix»</strong>. Загрузится отдельный архив с патчем.</p>
+                        </div>
+                    </div>
+                    <div class="instr-step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h3>Распакуйте в папку с игрой</h3>
+                            <p>Содержимое архива Online Fix скопируйте в <strong>корневую папку игры</strong> (туда, где находится <code>.exe</code> файл). При запросе — заменить файлы.</p>
+                        </div>
+                    </div>
+                    <div class="instr-step">
+                        <div class="step-num">3</div>
+                        <div class="step-body">
+                            <h3>Настройте никнейм</h3>
+                            <p>В папке с игрой найдите файл <code>CreamAPI.ini</code> или <code>SmartSteamEmu.ini</code>. Откройте Блокнотом и найдите строку <code>UserName</code> — смените значение на свой ник.</p>
+                            <div class="instr-code">UserName=ВашНик</div>
+                        </div>
+                    </div>
+                    <div class="instr-step">
+                        <div class="step-num">4</div>
+                        <div class="step-body">
+                            <h3>Запустите игру</h3>
+                            <p>Запустите игру через оригинальный <code>.exe</code>. В игре выберите мультиплеер — вы увидите LAN-лобби других игроков с тем же фиксом.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="instr-tip">
+                    <span class="tip-icon">💡</span>
+                    <span>Для совместной игры все участники должны иметь <strong>одинаковую версию</strong> игры и Online Fix.</span>
+                </div>
+            </section>
+
+            <!-- АНТИВИРУС -->
+            <section class="instr-section" id="antivirus">
+                <div class="instr-section-header">
+                    <span class="instr-section-icon">🛡️</span>
+                    <h2>Антивирус блокирует игру</h2>
+                </div>
+                <p class="instr-lead">Многие антивирусы ложно определяют файлы крякнутых игр как вирусы — это <strong>ложное срабатывание (false positive)</strong>. Файлы безопасны.</p>
+                <div class="instr-steps">
+                    <div class="instr-step">
+                        <div class="step-num">1</div>
+                        <div class="step-body">
+                            <h3>Добавьте папку с игрой в исключения</h3>
+                            <p>Откройте настройки антивируса → Исключения / Белый список → добавьте папку с игрой. Это безопаснее чем полностью отключать защиту.</p>
+                        </div>
+                    </div>
+                    <div class="instr-step">
+                        <div class="step-num">2</div>
+                        <div class="step-body">
+                            <h3>Windows Defender</h3>
+                            <p>Пуск → Безопасность Windows → Защита от вирусов → Управление настройками → Исключения → Добавить исключение → Папка.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="instr-warning">
+                    <span class="tip-icon">⚠️</span>
+                    <span>Скачивайте игры только с FixOn. Мы проверяем все файлы перед публикацией.</span>
+                </div>
+            </section>
+
+            <!-- ОШИБКИ -->
+            <section class="instr-section" id="errors">
+                <div class="instr-section-header">
+                    <span class="instr-section-icon">⚠️</span>
+                    <h2>Типичные ошибки при запуске</h2>
+                </div>
+                <div class="instr-faq">
+                    <div class="faq-item">
+                        <div class="faq-q">«VCRUNTIME140.dll не найден» / «MSVCP140.dll не найден»</div>
+                        <div class="faq-a">Установите <strong>Visual C++ Redistributable 2015–2022</strong> (x64 и x86) с официального сайта Microsoft.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">«DirectX error» при запуске</div>
+                        <div class="faq-a">Запустите <code>DXSETUP.exe</code> из папки <code>_CommonRedist\DirectX</code> внутри архива с игрой, или скачайте DirectX Web Installer с сайта Microsoft.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Игра запускается, но сразу вылетает</div>
+                        <div class="faq-a">1) Запустите от имени администратора. 2) Отключите антивирус на время запуска. 3) Убедитесь что путь к папке без кириллицы. 4) Установите все Visual C++ из папки _CommonRedist.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Чёрный экран после запуска</div>
+                        <div class="faq-a">Подождите 30–60 секунд — некоторые игры долго загружаются. Если не помогло — попробуйте оконный режим: зажмите Alt и нажмите Enter.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Online Fix не работает — не вижу лобби</div>
+                        <div class="faq-a">Убедитесь что: 1) все игроки используют одну версию игры и фикса, 2) антивирус не блокирует файлы фикса, 3) файлы фикса скопированы в правильную папку.</div>
+                    </div>
+                </div>
+                <div class="instr-tip" style="margin-top:1.5rem;">
+                    <span class="tip-icon">💡</span>
+                    <span>Не нашли решение? Напишите в <a href="https://t.me/FixOnSupport_bot?start=support" target="_blank" rel="noopener">Техническую поддержку</a> — наш бот в Telegram поможет.</span>
+                </div>
+            </section>
+
+            <!-- АККАУНТ -->
+            <section class="instr-section" id="account">
+                <div class="instr-section-header">
+                    <span class="instr-section-icon">👤</span>
+                    <h2>Аккаунт и библиотека</h2>
+                </div>
+                <div class="instr-faq">
+                    <div class="faq-item">
+                        <div class="faq-q">Зачем регистрироваться?</div>
+                        <div class="faq-a">Зарегистрированные пользователи могут: сохранять игры в библиотеку, оставлять отзывы с оценкой, иметь профиль с историей активности.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Как добавить игру в библиотеку?</div>
+                        <div class="faq-a">Откройте страницу игры и нажмите кнопку <strong>«В библиотеку»</strong>. Все добавленные игры доступны на странице <a href="lib.html">Библиотека</a>.</div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-q">Как изменить ник или аватар?</div>
+                        <div class="faq-a">Перейдите в <a href="profile.html">профиль</a> → нажмите «Редактировать профиль». Там же можно добавить Discord, Steam и описание о себе.</div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/global/header.js"></script>
+    <script>
+    // Подсветка активной ссылки в навигации по скроллу
+    (function() {
+        const links = document.querySelectorAll('.instr-nav-link');
+        const sections = document.querySelectorAll('.instr-section');
+        function onScroll() {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 120) current = s.id;
+            });
+            links.forEach(l => {
+                l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+            });
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        links.forEach(l => {
+            const href = l.getAttribute('href');
+            if (!href.startsWith('#')) return; // внешняя ссылка (Telegram) — открываем как обычно
+            l.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixOn</title>
+    <link rel="stylesheet" href="css/pages/index.css">
+    <link rel="stylesheet" href="css/global/reset.css">
+    <link rel="stylesheet" href="css/global/variables.css">
+    <link rel="stylesheet" href="css/global/typography.css">
+    <link rel="stylesheet" href="css/global/layout.css">
+    <link rel="stylesheet" href="css/global/components.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Прелоадер -->
+    <div class="preloader" id="preloader">
+        <div class="preloader__brain">🧠</div>
+        <div class="preloader__text">FixOn</div>
+        <div class="preloader__progress">
+            <div class="preloader__bar" id="preload-bar"></div>
+        </div>
+    </div>
+    
+    <!-- Хедер -->
+    <header id="header">
+        <div class="container header-container">
+            <div class="logo">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+                <span>FixOn</span>
+            </div>
+            <nav>
+                <a href="store.html">Игры</a>
+                <a href="#">Инструкции</a>
+                <a href="#">Донат</a>
+            </nav>
+            <a href="sing_in.html"><button class="signin">SIGN IN</button></a>
+        </div>
+    </header>
+
+    <!-- Главная секция -->
+    <section class="hero reveal">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Играй<br>бесплатно в<br>мультиплеерные<br>игры</h1>
+                <p>Забудь о настройках. Просто скачай и играй с друзьями в любые игры по мультиплееру. Без головной боли.</p>
+                <div class="hero-buttons">
+                    <a href="store.html"><button class="btn-primary">Начни сейчас</button></a>
+                    <a href=""><button class="btn-secondary">Инструкция</button></a>
+                </div>
+            </div>
+            <div class="portal-wrap">
+                <div class="portal">
+                    <div class="portal-glow"></div>
+                    <div class="pillar left"></div>
+                    <div class="pillar right"></div>
+                    <div class="portal-ring-outer"></div>
+                    <div class="portal-swirl"></div>
+                    <div class="portal-diamond"></div>
+                    <div class="base"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="whoweare reveal" id="whoweare">
+        <div class="container">
+            <div class="who-header">
+                <h2>Кто мы</h2>
+            </div>
+            
+            <div class="who-track" id="whoTrack">
+                <div class="arrow-svg-wrap">
+                    <svg id="arrowSvg" width="100%" height="100%" viewBox="0 0 1000 600" style="position:absolute; inset:0; width:100%; height:100%;">
+                        <path id="arrowPath" fill="none" stroke="#a855f7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+                        <circle id="arrowMover" r="5" fill="#a855f7" style="filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.8));"/>
+                    </svg>
+                </div>
+            
+                <div class="who-row left">
+                    <div class="who-card">
+                        <div class="who-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg>
+                        </div>
+                        <div class="who-text">
+                            <h3>Независимое сообщество</h3>
+                            <p>Мы — команда геймеров, которая делает игры <span class="highlight-purple">доступными</span>. Никаких скрытых платежей — только <span class="highlight-purple">честный</span> подход и <span class="highlight-purple">поддержка</span> игроков.</p>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="who-row right">
+                    <div class="who-card">
+                        <div class="who-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                        </div>
+                        <div class="who-text">
+                            <h3>Наша цель</h3>
+                            <p>Сделать мультиплеер <span class="highlight-purple">доступным</span> для любой игры, а процесс установки максимально <span class="highlight-purple">понятным и простым</span>. Мы убираем технические барьеры, чтобы вы могли играть с друзьями во что угодно — без настроек, без лишних телодвижений.</p>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="who-row left">
+                    <div class="who-card">
+                        <div class="who-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 6 9 17l-5-5"/></svg>
+                        </div>
+                        <div class="who-text">
+                            <h3>Почему именно мы</h3>
+                            <p>Мы ценим <span class="highlight-purple">ваше время и безопасность</span>. Никаких вирусов, никаких сложных инструкций — только рабочие сборки, которые вы можете скачать и сразу играть с друзьями.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="games_slide reveal">
+        <div class="container">
+            
+            <!-- ВЕРХНИЙ РЯД (Едет ВЛЕВО) -->
+            <div class="marquee-row marquee-left">
+                <div class="marquee-track">
+                    <!-- Первый набор картинок -->
+                    <img src="img/image 3.png" alt="Game 1">
+                    <img src="img/image 5.png" alt="Game 2">
+                    <img src="img/image 7.png" alt="Game 3">
+                    <img src="img/image 108.png" alt="Game 4">
+                    <img src="img/image 11.png" alt="Game 5">
+                    <!-- Дублирующий набор для бесконечности -->
+                    <img src="img/image 3.png" alt="Game 1">
+                    <img src="img/image 5.png" alt="Game 2">
+                    <img src="img/image 7.png" alt="Game 3">
+                    <img src="img/image 108.png" alt="Game 4">
+                    <img src="img/image 11.png" alt="Game 5">
+                </div>
+            </div>
+
+            <!-- НИЖНИЙ РЯД (Едет ВПРАВО) -->
+            <div class="marquee-row marquee-right">
+                <div class="marquee-track">
+                    <!-- Первый набор картинок -->
+                    <img src="img/image 4.png" alt="Game 6">
+                    <img src="img/image 6.png" alt="Game 7">
+                    <img src="img/image 8.png" alt="Game 8">
+                    <img src="img/image 10.png" alt="Game 9">
+                    <img src="img/image 9.png" alt="Game 10">
+                    <!-- Дублирующий набор для бесконечности -->
+                    <img src="img/image 4.png" alt="Game 6">
+                    <img src="img/image 6.png" alt="Game 7">
+                    <img src="img/image 8.png" alt="Game 8">
+                    <img src="img/image 10.png" alt="Game 9">
+                    <img src="img/image 9.png" alt="Game 10">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="zaziv reveal">
+        <div class="container zaziv-content">
+            <div class="image-stack-wrapper">
+                <div class="image-back">
+                    <img src="img/back.png" alt="Back">
+                </div>
+                
+                <div class="image-front">
+                    <img src="img/front.png" alt="Front">
+                </div>
+            </div>
+            
+            <div class="zaziv-text">
+                <h2>Попробуй наш сервис <span class="highlight">сейчас</span></h2>
+                <p>Выбери любую игру из каталога, скачай установщик и приглашай друзей. Без регистрации, без лишних телодвижений.</p>
+                <a href="store.html"><button class="btn-primary btn-large">Начать</button></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section reveal">
+        <div class="container cta-container">
+            <div class="cta-box">
+                <h2>Подпишись на новости</h2>
+                <p>Следи за анонсами и развитием проекта в нашем телеграмм канале</p>
+                <a href="https://t.me/FixOnGame" class="cta-btn">Подписаться</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer reveal">
+        <div class="container footer-container">
+            <!-- Линия разделитель -->
+            <div class="footer-divider"></div>
+            
+            <div class="footer-content">
+                <!-- Левая колонка -->
+                <div class="footer-col branding reveal reveal-delay-1">
+                    <div class="footer-logo">
+                        <svg viewBox="0 0 24 24" fill="none" style="width:24px; height:24px; margin-right:8px;"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+                        <span>FixOn</span>
+                    </div>
+                    <p class="footer-slogan">Играй с друзьями<br>без границ</p>
+                </div>
+
+                <!-- Средние колонки -->
+                <div class="footer-col reveal reveal-delay-1">
+                    <h4>Команда</h4>
+                    <ul>
+                        <li><a href="#whoweare">О нас</a></li>
+                        <li><a href="https://t.me/FixOnGame">Telegram</a></li>
+                        <li><a href="https://discord.gg/fbpxHDyUVf">Discord</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col reveal reveal-delay-1">
+                    <h4>Помощь</h4>
+                    <ul>
+                        <li><a href="konfident.html">Политика<br>конфиденциальности</a></li>
+                        <li><a href="disclaimer_of_liability.html">Отказ от<br>ответственности</a></li>
+                        <li><a href="owner.html">Правообладателям</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col reveal reveal-delay-1">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="#">Реклама</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Нижняя часть футера (копирайт) -->
+            <div class="footer-bottom reveal reveal-delay-1">
+                <p>©2026 FixOn. Использование материалов сайта без разрешения запрещено.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты -->
+    <script src="js/global/footer.js"></script>
+    <script src="js/global/header.js"></script>
+    <script src="js/global/modal.js"></script>
+    <script src="js/pages/index.js"></script>
+</body>
+</html>

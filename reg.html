@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FixOn | Регистрация</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global/reset.css">
+    <link rel="stylesheet" href="css/global/variables.css">
+    <link rel="stylesheet" href="css/global/typography.css">
+    <link rel="stylesheet" href="css/global/layout.css">
+    <link rel="stylesheet" href="css/global/components.css">
+    <link rel="stylesheet" href="css/pages/reg.css">
+</head>
+<body>
+    
+    <div class="register-wrapper">
+        <h1 class="register-title">Регистрация</h1>
+
+        <form class="register-form" action="#" method="POST" id="registerForm">
+
+            <!-- Поле Имя пользователя -->
+            <div class="input-wrapper error-top">
+                <input type="text" id="regUsername" name="username" placeholder="Ваш никнейм" required>
+                <div class="validation-message">
+                    ⚠️ Поле никнейма обязательно для заполнения.
+                </div>
+            </div>
+
+            <!-- Поле Почты -->
+            <div class="input-wrapper error-top">
+                <input type="email" id="regEmail" name="email" placeholder="Почта" required>
+                <div class="validation-message">
+                    ⚠️ Адрес электронной почты должен содержать символ "@".
+                </div>
+            </div>
+
+            <!-- Поле Пароля -->
+            <div class="input-wrapper error-bottom">
+                <input type="password" id="regPassword" name="password" placeholder="Пароль" required>
+                <div class="validation-message">
+                    ⚠️ Поле пароля обязательно для заполнения.
+                </div>
+            </div>
+
+            <!-- Поле Повтор пароля (Новое поле!) -->
+            <div class="input-wrapper error-bottom">
+                <input type="password" id="regPasswordConfirm" name="password_confirm" placeholder="Повторите пароль" required>
+                <div class="validation-message">
+                    ⚠️ Пароли должны совпадать.
+                </div>
+            </div>
+
+            <!-- Кастомный Чекбокс -->
+            <label class="checkbox-wrapper">
+                <input type="checkbox" name="agreement" required>
+                <span class="custom-checkmark"></span>
+                <span class="checkbox-label">
+                    Принять <a href="#">политику конфиденциальности</a>
+                </span>
+            </label>
+
+            <div class="disclaimer-text">
+                Регистрируясь на сайте вы соглашаетесь с <a href="#">политикой конфиденциальности</a>
+            </div>
+
+            <button type="submit" class="btn-register">Зарегистрироваться</button>
+            
+        </form>
+    </div>
+
+    <script>
+        // ============================================
+        // 1. Валидация полей (инпуты)
+        // ============================================
+        const inputs = document.querySelectorAll('.input-wrapper input');
+
+        inputs.forEach(input => {
+            input.addEventListener('invalid', function(event) {
+                event.preventDefault();
+                this.parentElement.classList.add('error');
+            });
+
+            input.addEventListener('input', function() {
+                this.parentElement.classList.remove('error');
+            });
+        });
+
+        // ============================================
+        // 2. Обработка отправки формы
+        // ============================================
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const form = e.target;
+            
+            // Проверка чекбокса
+            const checkbox = form.querySelector('input[name="agreement"]');
+            if (!checkbox.checked) {
+                alert('Пожалуйста, примите условия политики конфиденциальности.');
+                return;
+            }
+
+            // Сбор данных
+            const username = form.querySelector('[name="username"]').value;
+            const email = form.querySelector('[name="email"]').value;
+            const password = form.querySelector('[name="password"]').value;
+            const passwordConfirm = form.querySelector('[name="password_confirm"]').value;
+
+            // Проверка: совпадают ли пароли
+            if (password !== passwordConfirm) {
+                alert('❌ Пароли не совпадают. Проверьте ввод.');
+                return;
+            }
+
+            // Отправка на сервер
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    if (data.emailSent) {
+                        alert('✅ Регистрация прошла успешно!\n\nМы отправили письмо с подтверждением на ' + email + '.\nПроверь почту и перейди по ссылке в письме.');
+                    } else {
+                        alert('✅ Регистрация прошла успешно!\n\nДля подтверждения email войди в аккаунт и следуй инструкциям.');
+                    }
+                    window.location.href = 'sing_in.html';
+                } else {
+                    alert('❌ Ошибка: ' + data.error);
+                }
+            } catch (error) {
+                console.error('❌ Ошибка сети или сервера:', error);
+                alert('Не удалось связаться с сервером. Проверьте, запущен ли Node.js.');
+            }
+        });
+    </script>
+</body>
+</html>

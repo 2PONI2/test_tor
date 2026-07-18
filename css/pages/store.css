@@ -1,0 +1,464 @@
+/* REVEAL АНИМАЦИЯ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.reveal--active {
+    opacity: 1;
+    transform: translateY(0);
+}
+.reveal-delay-1 {
+    transition-delay: 0.1s;
+}
+.reveal-delay-2 {
+    transition-delay: 0.2s;
+}
+.reveal-delay-3 {
+    transition-delay: 0.3s;
+}
+
+/* ГЕРОЙ / НОВИНКИ */
+.hero-store {
+    padding: 3rem 0 2rem;
+}
+.hero-store h1 {
+    font-size: 2.2rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+.hero-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+/* ===== СЛАЙДЕР ГЕРОЯ ===== */
+.hero-banner {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    min-height: 380px;
+}
+
+.hero-banner-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-slide .hero-banner-content {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.9) 10%, transparent 100%);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.hero-slide .hero-banner-content h2 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+.hero-slide .hero-banner-content p {
+    color: var(--text-secondary);
+    max-width: 400px;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-slide .hero-banner-content .btn-play {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.7rem 2rem;
+    border-radius: 50px;
+    width: fit-content;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+    transition: var(--transition);
+}
+
+.hero-slide .hero-banner-content .btn-play:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.5);
+}
+
+/* ===== БОКОВАЯ ПАНЕЛЬ С ПРОГРЕСС-БАРАМИ ===== */
+.hero-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.hero-sidebar-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--surface);
+    padding: 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.hero-sidebar-card:hover {
+    background: var(--surface-hover);
+    border-color: var(--accent);
+}
+
+.hero-sidebar-card.active {
+    border-color: var(--accent);
+    background: var(--surface-hover);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.1);
+}
+
+.hero-sidebar-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.hero-sidebar-card > div:not(.progress-bar) {
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-sidebar-card h4 {
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+}
+
+.hero-sidebar-card span {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* Прогресс-бар */
+.progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+/* Прогресс-бар - только у активной карточки анимация */
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), #a855f7, #d946ef);
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+/* У неактивных карточек — прогресс-бар всегда пустой */
+.hero-sidebar-card:not(.active) .progress-fill {
+    animation: none !important;
+    width: 0% !important;
+}
+
+/* JS управляет animation напрямую через style.animation — CSS здесь не задаёт duration */
+@keyframes progressFill {
+    from { width: 0%; }
+    to   { width: 100%; }
+}
+
+/* Индикатор активного слайда (светящаяся точка) */
+.hero-sidebar-card.active::before {
+    content: '';
+    position: absolute;
+    left: -1px;
+    top: 10%;
+    height: 80%;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--accent), #d946ef);
+    border-radius: 2px;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+}
+
+/* ===== КАРУСЕЛИ (Популярное / Обновленное) ===== */
+.section-carousel {
+    padding: 2rem 0;
+}
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+.carousel-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+}
+.carousel-track::-webkit-scrollbar {
+    height: 4px;
+}
+.carousel-track::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 4px;
+}
+
+.game-card-sm {
+    flex: 0 0 180px;
+    background: var(--surface);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+    scroll-snap-align: start;
+    cursor: pointer;
+}
+.game-card-sm:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.game-card-sm img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+.game-card-sm .info {
+    padding: 0.8rem;
+}
+.game-card-sm .info h4 {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ===== КАТЕГОРИИ (Сетка 3x4) ===== */
+.categories-grid-section {
+    padding: 4rem 0 6rem;
+}
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem 4rem;
+}
+.category-col h3 {
+    font-size: 1.2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.8rem;
+    margin-bottom: 1.2rem;
+    color: #fff;
+}
+.category-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+.category-col ul li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+.category-col ul li a:hover {
+    color: #fff;
+    transform: translateX(5px);
+}
+.category-col ul li a img {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    object-fit: cover;
+}
+.category-col ul li a .game-count {
+    margin-left: auto;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== CTA ПОДПИСКА ===== */
+.cta-section {
+    padding: 4rem 0;
+    position: relative;
+}
+.cta-container {
+    display: flex;
+    justify-content: center;
+}
+.cta-box {
+    background: #7c3aed;
+    border-radius: 16px;
+    padding: 50px 40px;
+    text-align: center;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(124, 58, 237, 0.3);
+}
+.cta-box h2 {
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 16px;
+}
+.cta-box p {
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 30px;
+}
+.cta-btn {
+    display: inline-block;
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    padding: 14px 50px;
+    border-radius: 4px;
+    font-weight: 600;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+.cta-btn:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: translateY(-2px);
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    .hero-slide .hero-banner-content h2 {
+        font-size: 2.5rem;
+    }
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-slide .hero-banner-content {
+        padding: 1.5rem;
+    }
+    .hero-slide .hero-banner-content h2 {
+        font-size: 1.8rem;
+    }
+    .hero-slide .hero-banner-content p {
+        font-size: 0.85rem;
+        max-width: 100%;
+    }
+    .hero-sidebar {
+        grid-template-columns: 1fr;
+    }
+    .hero-sidebar-card {
+        padding: 0.6rem;
+    }
+    .hero-sidebar-card img {
+        width: 50px;
+        height: 50px;
+    }
+    .game-card-sm {
+        flex: 0 0 140px;
+    }
+    .game-card-sm img {
+        height: 90px;
+    }
+    .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    .cta-box {
+        padding: 30px 20px;
+    }
+    .cta-box h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-slide .hero-banner-content h2 {
+        font-size: 1.4rem;
+    }
+    .hero-slide .hero-banner-content p {
+        font-size: 0.75rem;
+    }
+    .hero-slide .hero-banner-content .btn-play {
+        padding: 0.5rem 1.5rem;
+        font-size: 0.85rem;
+    }
+    .hero-banner {
+        min-height: 300px;
+    }
+    .hero-banner-slider {
+        min-height: 300px;
+    }
+}
+/* Рейтинг в карточках секции "Популярное" */
+.game-card-sm .card-rating {
+    display: block;
+    font-size: 0.75rem;
+    color: #fbbf24;
+    margin-top: 0.25rem;
+    letter-spacing: 1px;
+}
+
+/* ===== ССЫЛКА-ЗАГОЛОВОК ЖАНРА В КАТЕГОРИЯХ ===== */
+.genre-link {
+    color: #fff;
+    text-decoration: none;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+}
+.genre-link::after {
+    content: '→';
+    font-size: .9em;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: var(--transition);
+    color: var(--accent);
+}
+.genre-link:hover {
+    color: var(--accent);
+}
+.genre-link:hover::after {
+    opacity: 1;
+    transform: translateX(0);
+}

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FixOn | Админ-панель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/global/reset.css">
+<link rel="stylesheet" href="css/global/variables.css">
+<link rel="stylesheet" href="css/global/typography.css">
+<link rel="stylesheet" href="css/global/layout.css">
+<link rel="stylesheet" href="css/global/components.css">
+<link rel="stylesheet" href="css/pages/admin.css">
+</head>
+<body>
+<!-- Проверка доступа — выполняется ДО рендера страницы -->
+<script>
+(async function guardAdmin() {
+    // Скрываем страницу пока идёт проверка
+    document.documentElement.style.visibility = 'hidden';
+    try {
+        const res = await fetch('/api/admin/check', { credentials: 'include' });
+        const data = await res.json();
+        if (data.allowed) {
+            document.documentElement.style.visibility = '';
+            return;
+        }
+        // Нет прав — редирект
+        if (data.reason === 'not_logged_in') {
+            window.location.replace('sing_in.html');
+        } else {
+            window.location.replace('store.html');
+        }
+    } catch (e) {
+        window.location.replace('store.html');
+    }
+})();
+</script>
+
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+      FixOn
+    </a>
+    <div class="search-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" placeholder="Поиск игр...">
+    </div>
+    <nav class="header-nav">
+      <a href="store.html">Игры</a>
+      <a href="lib.html">Библиотека</a>
+      <a href="instruction.html">Инструкции</a>
+    </nav>
+    <div class="header-actions">
+      <a href="sing_in.html" class="btn-signin">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Войти
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="container admin-main">
+
+  <div class="game-breadcrumbs">
+    <a href="index.html">Главная</a> <span>/</span>
+    <span>Админ-панель</span>
+  </div>
+
+  <div class="admin-header">
+    <h1 class="admin-title">Админ-панель</h1>
+    <p class="admin-subtitle">Добавление и управление играми на сайте</p>
+  </div>
+
+  <div class="admin-layout">
+
+    <!-- Форма добавления игры -->
+    <section class="admin-card admin-form-card">
+      <h2 class="admin-card-title">Добавить новую игру</h2>
+
+      <form id="game-form" class="admin-form" autocomplete="off" enctype="multipart/form-data">
+
+        <!-- Основная информация -->
+        <div class="admin-section">
+          <h3 class="admin-section-title">Основная информация</h3>
+
+          <div class="form-row">
+            <label for="game-title">Название игры <span class="required">*</span></label>
+            <input type="text" id="game-title" name="title" placeholder="Например: Escape the Backrooms" required>
+          </div>
+
+          <div class="form-row">
+            <label for="game-description">Описание игры <span class="required">*</span></label>
+            <textarea id="game-description" name="description" rows="4" placeholder="Краткое описание игры..." required></textarea>
+          </div>
+
+          <div class="form-row form-row-grid-3">
+            <div>
+              <label for="game-date">Дата выхода</label>
+              <input type="date" id="game-date" name="date">
+            </div>
+            <div>
+              <label for="game-genre">Жанр <span class="required">*</span></label>
+              <input type="text" id="game-genre" name="genre" placeholder="Хоррор, Кооператив" required>
+            </div>
+            <div>
+              <label for="game-developer">Разработчик <span class="required">*</span></label>
+              <input type="text" id="game-developer" name="developer" placeholder="Fancy Games" required>
+            </div>
+          </div>
+
+          <div class="form-row form-row-grid-2">
+            <div>
+              <label for="game-platform">Платформа <span class="required">*</span></label>
+              <input type="text" id="game-platform" name="platform" placeholder="Windows" required>
+            </div>
+            <div>
+              <label for="game-language">Язык <span class="required">*</span></label>
+              <input type="text" id="game-language" name="language" placeholder="Русский, Английский" required>
+            </div>
+          </div>
+        </div>
+
+        <!-- Системные требования -->
+        <div class="admin-section">
+          <h3 class="admin-section-title">Системные требования (минимальные)</h3>
+
+          <div class="form-row">
+            <label for="req-os">Операционная система</label>
+            <input type="text" id="req-os" name="req_os" placeholder="Windows 10 (64-bit)">
+          </div>
+          <div class="form-row">
+            <label for="req-cpu">Процессор</label>
+            <input type="text" id="req-cpu" name="req_cpu" placeholder="Intel Core i5 / AMD FX">
+          </div>
+          <div class="form-row">
+            <label for="req-ram">Оперативная память</label>
+            <input type="text" id="req-ram" name="req_ram" placeholder="8 ГБ">
+          </div>
+          <div class="form-row">
+            <label for="req-gpu">Видеокарта</label>
+            <input type="text" id="req-gpu" name="req_gpu" placeholder="NVIDIA GeForce GTX 1060">
+          </div>
+          <div class="form-row">
+            <label for="req-disk">Место на диске</label>
+            <input type="text" id="req-disk" name="req_disk" placeholder="15 ГБ">
+          </div>
+        </div>
+
+        <!-- Медиа файлы -->
+        <div class="admin-section">
+          <h3 class="admin-section-title">Медиа файлы</h3>
+
+          <div class="form-row">
+            <label for="file-cover">Обложка игры (главное изображение) <span class="required">*</span></label>
+            <input type="file" id="file-cover" name="file_cover" accept="image/*" required>
+            <span class="field-hint">Рекомендуемый размер: 1280x600px. Форматы: JPG, PNG, WEBP</span>
+          </div>
+
+          <div class="form-row">
+            <label for="file-screenshots">Скриншоты игры (до 10 шт.)</label>
+            <input type="file" id="file-screenshots" name="file_screenshots" accept="image/*" multiple>
+            <span class="field-hint">Рекомендуемый размер: 300x150px. Можно выбрать несколько файлов.</span>
+          </div>
+
+          <div class="form-row">
+            <label for="file-video">Видео/трейлер игры</label>
+            <input type="file" id="file-video" name="file_video" accept="video/*">
+            <span class="field-hint">Форматы: MP4, WEBM, MOV. Максимальный размер: 100 МБ</span>
+          </div>
+
+          <div class="form-row preview-row" id="preview-row" style="display:none;">
+            <label>Предпросмотр:</label>
+            <div id="preview-container" class="preview-container"></div>
+          </div>
+        </div>
+
+        <!-- Файлы для скачивания -->
+        <div class="admin-section">
+          <h3 class="admin-section-title">Файлы для скачивания</h3>
+
+          <div class="form-row form-row-grid-2">
+            <div>
+              <label for="file-main">Файл 1 — установщик игры</label>
+              <input type="file" id="file-main" name="file_main">
+              <span class="field-hint">Например: основной фикс / архив с игрой</span>
+            </div>
+            <div>
+              <label for="file-online">Файл 2 — онлайн-фикс</label>
+              <input type="file" id="file-online" name="file_online">
+              <span class="field-hint">Например: фикс для запуска по сети</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Игра по сети -->
+        <div class="admin-section">
+          <h3 class="admin-section-title">Блок «Игра по сети:»</h3>
+          <p class="admin-section-desc">Эти данные будут вставлены в раздел «Игра по сети:» на странице игры.</p>
+
+          <div class="form-row">
+            <label for="net-create">Создать сервер</label>
+            <textarea id="net-create" name="net_create" rows="3" placeholder="Multiplayer → Create Server → Указываем количество игроков → Создаем сервер и ждем их готовности, после чего начинаем игру"></textarea>
+          </div>
+
+          <div class="form-row">
+            <label for="net-join">Подключиться к серверу</label>
+            <textarea id="net-join" name="net_join" rows="3" placeholder="Multiplayer → Присоединяемся к серверу из списка. (Если сервер не виден - присоединяйтесь через приглашение)"></textarea>
+          </div>
+        </div>
+
+        <div class="admin-form-actions">
+          <button type="submit" class="btn-download" id="submit-btn">Добавить игру</button>
+          <button type="reset" class="btn-library">Очистить форму</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Привязка Telegram -->
+    <section class="admin-card admin-list-card" id="telegram-link-card">
+      <h2 class="admin-card-title">Telegram-бот</h2>
+      <p class="admin-section-desc">
+        Привяжи свой Telegram, чтобы получать заявки на добавление игр и тикеты техподдержки прямо в бота.
+        Ответить пользователю можно, сделав Reply на его сообщение.
+      </p>
+
+      <div id="telegram-status-linked" style="display:none;align-items:center;gap:0.75rem;">
+        <span style="color:#22c55e;font-size:1.3rem;">✅</span>
+        <span>Привязан: <strong id="telegram-username-display"></strong></span>
+        <button id="telegram-unlink-btn" class="btn-danger" style="margin-left:auto;">Отвязать</button>
+      </div>
+
+      <div id="telegram-status-unlinked" style="display:none;">
+        <button id="telegram-generate-code-btn" class="btn-download" style="padding:0.6rem 1.4rem;">Привязать Telegram</button>
+
+        <div id="telegram-code-box" style="display:none;margin-top:1rem;padding:1rem;background:rgba(139,60,242,0.08);border:1px solid rgba(139,60,242,0.25);border-radius:10px;">
+          <p style="margin-bottom:0.6rem;font-size:0.85rem;color:rgba(255,255,255,0.7);">
+            Перейди по ссылке (откроется Telegram) или введи боту команду вручную:
+          </p>
+          <a id="telegram-deep-link" href="#" target="_blank" class="btn-download" style="display:inline-block;padding:0.5rem 1.2rem;font-size:0.85rem;text-decoration:none;">Открыть бота и привязать</a>
+          <p style="margin-top:0.6rem;font-size:0.8rem;color:rgba(255,255,255,0.5);">
+            Или вручную: <code id="telegram-code-text" style="background:rgba(255,255,255,0.08);padding:0.15rem 0.5rem;border-radius:5px;"></code> — отправь боту <code>/link КОД</code>
+          </p>
+          <p style="margin-top:0.4rem;font-size:0.75rem;color:rgba(255,255,255,0.4);">Код действителен 10 минут.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Список добавленных игр -->
+    <section class="admin-card admin-list-card">
+      <h2 class="admin-card-title">Добавленные игры</h2>
+      <p class="admin-section-desc">Игры сохраняются в базе данных. Страницы создаются автоматически.</p>
+
+      <div id="games-list" class="games-list">
+        <div class="games-empty" id="games-empty">Игр пока нет. Добавьте первую игру через форму.</div>
+      </div>
+    </section>
+
+    <!-- Заявки на добавление игр -->
+    <section class="admin-card admin-list-card">
+      <h2 class="admin-card-title">Заявки на добавление игр</h2>
+      <p class="admin-section-desc">Заявки с формы «Запрос на добавление игры» — приходят также в Telegram-бота. Обработать можно здесь или кнопками в боте.</p>
+
+      <div id="requests-list" class="games-list">
+        <div class="games-empty" id="requests-empty">Заявок пока нет.</div>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-divider"></div>
+    <div class="footer-content">
+      <div class="footer-col branding">
+        <div class="footer-logo">
+          <svg viewBox="0 0 24 24" fill="none" style="width:24px; height:24px; margin-right:8px;"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+          FixOn
+        </div>
+        <p class="footer-slogan">Играй с друзьями<br>без границ</p>
+      </div>
+      <div class="footer-col">
+        <h4>Команда</h4>
+        <ul>
+          <li><a href="index.html#whoweare">О нас</a></li>
+          <li><a href="https://t.me/FixOnGame">Telegram</a></li>
+          <li><a href="https://discord.gg/fbpxHDyUVf">Discord</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Помощь</h4>
+        <ul>
+          <li><a href="konfident.html">Политика<br>конфиденциальности</a></li>
+          <li><a href="disclaimer_of_liability.html">Отказ от<br>ответственности</a></li>
+          <li><a href="owner.html">Правообладателям</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ресурсы</h4>
+        <ul>
+          <li><a href="#">Реклама</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 FixOn. Использование материалов сайта без разрешения запрещено.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/global/header.js"></script>
+<script src="js/global/modal.js"></script>
+<script src="js/global/footer.js"></script>
+<script src="js/pages/admin.js"></script>
+</body>
+</html>

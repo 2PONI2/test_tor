@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека | FixOn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global/reset.css">
+    <link rel="stylesheet" href="css/global/variables.css">
+    <link rel="stylesheet" href="css/global/typography.css">
+    <link rel="stylesheet" href="css/global/layout.css">
+    <link rel="stylesheet" href="css/global/components.css">
+    <link rel="stylesheet" href="css/pages/lib.css">
+</head>
+<body>
+    <header id="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" fill="#8b3cf2"/><rect x="5" y="9" width="2" height="2" fill="#0a0816"/><rect x="8" y="9" width="2" height="2" fill="#0a0816"/><rect x="11" y="9" width="2" height="2" fill="#0a0816"/><rect x="14" y="9" width="2" height="2" fill="#0a0816"/><rect x="17" y="9" width="2" height="2" fill="#0a0816"/><rect x="6" y="13" width="12" height="2" fill="#0a0816"/></svg>
+                FixOn
+            </a>
+            <div class="search-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" id="lib-search" placeholder="Поиск в библиотеке...">
+            </div>
+            <nav class="header-nav">
+                <a href="store.html">Игры</a>
+                <a href="lib.html" class="active">Библиотека</a>
+                <a href="instruction.html">Инструкции</a>
+            </nav>
+            <div class="header-actions">
+                <a href="sing_in.html" class="btn-signin">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    Войти
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="lib-hero">
+        <div class="container">
+            <h1 class="lib-title">Моя библиотека</h1>
+            <p class="lib-subtitle" id="lib-subtitle">Загрузка...</p>
+        </div>
+    </section>
+
+    <div class="container lib-body">
+
+        <!-- Не залогинен -->
+        <div id="lib-not-logged" class="lib-empty-state" style="display:none;">
+            <div class="lib-empty-icon">📚</div>
+            <h2>Войдите, чтобы увидеть библиотеку</h2>
+            <p>Здесь хранятся все игры, которые вы добавили в свою коллекцию.</p>
+            <a href="sing_in.html" class="lib-btn-primary">Войти</a>
+        </div>
+
+        <!-- Пустая библиотека -->
+        <div id="lib-empty" class="lib-empty-state" style="display:none;">
+            <div class="lib-empty-icon">🎮</div>
+            <h2>Библиотека пуста</h2>
+            <p>Добавьте игры из каталога — нажмите «В библиотеку» на странице любой игры.</p>
+            <a href="store.html" class="lib-btn-primary">Перейти в каталог</a>
+        </div>
+
+        <!-- Загрузка -->
+        <div id="lib-loading" class="lib-loading">
+            <div class="lib-spinner"></div>
+            Загружаем вашу библиотеку...
+        </div>
+
+        <!-- Сетка игр -->
+        <div id="lib-grid" class="lib-grid" style="display:none;"></div>
+
+    </div>
+
+    <script src="js/global/header.js"></script>
+    <script src="js/pages/lib.js"></script>
+</body>
+</html>

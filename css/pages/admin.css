@@ -1,0 +1,379 @@
+/* =========================================
+   admin.css — стили админ-панели
+   Цветовая схема согласована с game.css
+   (фон #0a0816, акцент #8b3cf2)
+========================================= */
+
+.admin-main {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.admin-header {
+  margin-bottom: 2rem;
+}
+
+.admin-title {
+  font-family: 'Tektur', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 1px;
+  margin: 0 0 0.4rem 0;
+}
+
+.admin-subtitle {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Карточки ---- */
+.admin-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(139, 60, 242, 0.25);
+  border-radius: 14px;
+  padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.admin-card-title {
+  font-family: 'Tektur', sans-serif;
+  font-size: 1.25rem;
+  color: #fff;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid rgba(139, 60, 242, 0.25);
+}
+
+/* ---- Разделы формы ---- */
+.admin-section {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.admin-section:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.admin-section-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #cdb6fa;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 0 0 1rem 0;
+}
+
+.admin-section-desc {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.85rem;
+  margin: -0.5rem 0 1rem 0;
+}
+
+/* ---- Поля формы ---- */
+.form-row {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-row-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-row-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+}
+
+.form-row-grid-2 > div,
+.form-row-grid-3 > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+@media (max-width: 700px) {
+  .form-row-grid-2,
+  .form-row-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-form label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.admin-form .required {
+  color: #ff6b6b;
+  margin-left: 2px;
+}
+
+.admin-form input[type="text"],
+.admin-form input[type="date"],
+.admin-form input[type="file"],
+.admin-form textarea {
+  background: #15101f;
+  border: 1px solid rgba(139, 60, 242, 0.35);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  color: #fff;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-form textarea {
+  resize: vertical;
+}
+
+.admin-form input::placeholder,
+.admin-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus {
+  border-color: #8b3cf2;
+  box-shadow: 0 0 0 3px rgba(139, 60, 242, 0.25);
+}
+
+.admin-form input[type="file"] {
+  padding: 0.5rem 0.6rem;
+  cursor: pointer;
+}
+
+.admin-form input[type="file"]:hover {
+  border-color: #8b3cf2;
+}
+
+.field-hint {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ---- Предпросмотр медиа ---- */
+.preview-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.preview-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(139, 60, 242, 0.2);
+  aspect-ratio: 16/9;
+}
+
+.preview-item img,
+.preview-item video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-item .preview-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+}
+
+/* ---- Кнопки ---- */
+.admin-form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.btn-download {
+  background: #8b3cf2;
+  color: #fff;
+  padding: 0.7rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: 'Tektur', sans-serif;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-download:hover {
+  background: #7c2de0;
+  transform: translateY(-2px);
+}
+
+.btn-download:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-library {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: 'Tektur', sans-serif;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-library:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ---- Список игр ---- */
+.games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.games-empty {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 2rem 1rem;
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+.game-item {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+}
+
+.game-item-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.game-item-thumb {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.game-item-title {
+  font-weight: 700;
+  color: #fff;
+  font-size: 1.02rem;
+  margin: 0 0 0.25rem 0;
+}
+
+.game-item-meta {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+}
+
+.game-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.game-item-actions button {
+  font-size: 0.78rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(139, 60, 242, 0.4);
+  background: transparent;
+  color: #cdb6fa;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.game-item-actions button:hover {
+  background: #8b3cf2;
+  color: #fff;
+}
+
+.game-item-actions .btn-danger {
+  border-color: rgba(255, 80, 80, 0.4);
+  color: #ff8b8b;
+}
+
+.game-item-actions .btn-danger:hover {
+  background: #d23a3a;
+  color: #fff;
+}
+
+/* ---- Уведомления ---- */
+.admin-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #1c1430;
+  border: 1px solid #8b3cf2;
+  color: #fff;
+  padding: 0.85rem 1.25rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.admin-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---- Адаптив ---- */
+@media (max-width: 480px) {
+  .admin-card {
+    padding: 1rem;
+  }
+  
+  .admin-title {
+    font-size: 1.5rem;
+  }
+  
+  .game-item-top {
+    flex-direction: column;
+    align-items: center;
+  }
+}
